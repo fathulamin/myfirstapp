@@ -1,110 +1,211 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
-import { IconSymbol } from '@/components/ui/IconSymbol';
+const categories = ['Milk Tea', 'Fruit Tea', 'Cheese Tea', 'Coffee', 'Smoothies'];
 
-export default function TabTwoScreen() {
+const popularItems = [
+  { name: 'Signature Milk Tea', price: 'RM 10.90', tag: 'Best Seller' },
+  { name: 'Jasmine Green Tea', price: 'RM 9.50', tag: 'Refreshing' },
+  { name: 'Cheesy Mango', price: 'RM 12.50', tag: 'Creamy' },
+  { name: 'Roasted Oolong', price: 'RM 11.20', tag: 'Bold' },
+];
+
+const addOns = ['Pearls', 'Oreo', 'Cheese Foam', 'Aloe Vera', 'Pudding'];
+
+export default function MenuScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Custom fonts">
-        <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
-          <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
-          </ThemedText>
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <View style={styles.container}>
+      <View style={styles.glow} />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.headerRow}>
+          <View>
+            <Text style={styles.title}>Menu</Text>
+            <Text style={styles.subtitle}>Mix, match, and customize</Text>
+          </View>
+          <Pressable style={styles.filterButton}>
+            <Text style={styles.filterText}>Filter</Text>
+          </Pressable>
+        </View>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryRow}>
+          {categories.map((item, index) => (
+            <View key={item} style={[styles.categoryChip, index === 0 && styles.categoryActive]}>
+              <Text style={[styles.categoryText, index === 0 && styles.categoryTextActive]}>{item}</Text>
+            </View>
+          ))}
+        </ScrollView>
+
+        <Text style={styles.sectionTitle}>Popular Picks</Text>
+        <View style={styles.grid}>
+          {popularItems.map((drink) => (
+            <View key={drink.name} style={styles.menuCard}>
+              <View style={styles.menuIcon} />
+              <Text style={styles.menuName}>{drink.name}</Text>
+              <Text style={styles.menuTag}>{drink.tag}</Text>
+              <View style={styles.menuRow}>
+                <Text style={styles.menuPrice}>{drink.price}</Text>
+                <Pressable style={styles.addButton}>
+                  <Text style={styles.addText}>Add</Text>
+                </Pressable>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <Text style={styles.sectionTitle}>Add-on Toppings</Text>
+        <View style={styles.addonRow}>
+          {addOns.map((addOn) => (
+            <View key={addOn} style={styles.addonChip}>
+              <Text style={styles.addonText}>{addOn}</Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F1E8',
   },
-  titleContainer: {
+  glow: {
+    position: 'absolute',
+    top: -100,
+    right: -80,
+    width: 200,
+    height: 200,
+    borderRadius: 999,
+    backgroundColor: '#F0D9B5',
+    opacity: 0.6,
+  },
+  content: {
+    padding: 24,
+    paddingBottom: 40,
+    gap: 18,
+  },
+  headerRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 28,
+    fontFamily: 'SpaceMono',
+    color: '#0F3D2E',
+  },
+  subtitle: {
+    fontSize: 12,
+    color: '#6F786F',
+    marginTop: 4,
+  },
+  filterButton: {
+    borderWidth: 1,
+    borderColor: '#E7E1D4',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    backgroundColor: '#FFF9F0',
+  },
+  filterText: {
+    fontSize: 12,
+    fontFamily: 'SpaceMono',
+    color: '#0F3D2E',
+  },
+  categoryRow: {
+    gap: 10,
+    paddingRight: 24,
+  },
+  categoryChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#E7E1D4',
+    backgroundColor: '#FFF9F0',
+  },
+  categoryActive: {
+    backgroundColor: '#0F3D2E',
+    borderColor: '#0F3D2E',
+  },
+  categoryText: {
+    fontSize: 12,
+    color: '#6F786F',
+  },
+  categoryTextActive: {
+    color: '#F4F1E8',
+    fontFamily: 'SpaceMono',
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontFamily: 'SpaceMono',
+    color: '#0F3D2E',
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  menuCard: {
+    width: '48%',
+    backgroundColor: '#FFF9F0',
+    borderRadius: 16,
+    padding: 14,
     gap: 8,
+    borderWidth: 1,
+    borderColor: '#E7E1D4',
+  },
+  menuIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#CDE8DF',
+  },
+  menuName: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#1C3D33',
+  },
+  menuTag: {
+    fontSize: 11,
+    color: '#6F786F',
+  },
+  menuRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  menuPrice: {
+    fontSize: 12,
+    fontFamily: 'SpaceMono',
+    color: '#0F3D2E',
+  },
+  addButton: {
+    backgroundColor: '#E8C47C',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  addText: {
+    fontSize: 11,
+    fontFamily: 'SpaceMono',
+    color: '#0F3D2E',
+  },
+  addonRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  addonChip: {
+    backgroundColor: '#FFF9F0',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: '#E7E1D4',
+  },
+  addonText: {
+    fontSize: 12,
+    color: '#6F786F',
   },
 });
